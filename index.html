@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistry Gallery - Discover Masterpieces</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional styles specific to index page */
+        .hero-landing {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-landing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=1920') center/cover;
+            opacity: 0.15;
+            animation: slowZoom 25s infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content-landing {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px 20px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content-landing h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .hero-content-landing .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .hero-content-landing .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .btn-hero-landing {
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            margin: 12px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            border: 3px solid white;
+        }
+
+        .btn-hero-landing:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .btn-primary-landing {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary-landing:hover {
+            background: rgba(255,255,255,0.9);
+            color: #764ba2;
+        }
+
+        .btn-secondary-landing {
+            background: transparent;
+            color: white;
+        }
+
+        .btn-secondary-landing:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+            opacity: 0.8;
+        }
+
+        /* Features Section */
+        .features-landing {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, #f8f9fa, white);
+        }
+
+        .section-title-landing {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title-landing h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .section-title-landing p {
+            font-size: 1.3rem;
+            color: #7f8c8d;
+        }
+
+        .feature-card-landing {
+            text-align: center;
+            padding: 50px 35px;
+            background: white;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+        }
+
+        .feature-card-landing:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .feature-icon-landing {
+            font-size: 4rem;
+            margin-bottom: 25px;
+        }
+
+        .feature-card-landing h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            color: #2c3e50;
+        }
+
+        .feature-card-landing p {
+            color: #7f8c8d;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Quick Access Section */
+        .quick-access {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .quick-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            height: 350px;
+            margin-bottom: 30px;
+        }
+
+        .quick-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .quick-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .quick-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .quick-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            color: white;
+        }
+
+        .quick-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .quick-overlay p {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-landing {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-landing::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .cta-landing .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-landing h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+
+        .cta-landing p {
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+            opacity: 0.95;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content-landing h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content-landing .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-content-landing .tagline {
+                font-size: 1.1rem;
+            }
+
+            .btn-hero-landing {
+                padding: 14px 35px;
+                font-size: 1rem;
+            }
+
+            .section-title-landing h2 {
+                font-size: 2.5rem;
+            }
+
+            .quick-card {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-landing">
+        <div class="hero-content-landing">
+            <h1>Artistry Gallery</h1>
+            <p class="subtitle">Discover Timeless Masterpieces</p>
+            <p class="tagline">Explore the world's finest art collection from Renaissance to Modern Era</p>
+            <div>
+                <a href="gallery-home.html" class="btn btn-hero-landing btn-primary-landing">Enter Gallery</a>
+                <a href="art-display.html" class="btn btn-hero-landing btn-secondary-landing">Browse Collection</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 3L12 19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-landing">
+        <div class="container">
+            <div class="section-title-landing">
+                <h2>Why Visit Our Gallery</h2>
+                <p>Experience art like never before with our curated collection</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card-landing">
+                        <div class="feature-icon-landing">🎨</div>
+                        <h3>Curated Masterpieces</h3>
+                        <p>Handpicked artworks from the most celebrated artists across different eras, movements, and styles.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card-landing">
+                        <div class="feature-icon-landing">🖼️</div>
+                        <h3>High-Quality Viewing</h3>
+                        <p>Experience every detail in stunning clarity with high-resolution images and comprehensive descriptions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card-landing">
+                        <div class="feature-icon-landing">📚</div>
+                        <h3>Rich Context</h3>
+                        <p>Learn about each artwork's history, artist biography, and cultural significance with detailed information.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section class="quick-access">
+        <div class="container">
+            <div class="section-title-landing">
+                <h2>Featured Masterpieces</h2>
+                <p>Start your journey with these iconic artworks</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="starry-night.html" class="text-decoration-none">
+                        <div class="quick-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1200px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night">
+                            <div class="quick-overlay">
+                                <h3>Starry Night</h3>
+                                <p>Vincent van Gogh, 1889</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="mona-lisa.html" class="text-decoration-none">
+                        <div class="quick-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" alt="Mona Lisa">
+                            <div class="quick-overlay">
+                                <h3>Mona Lisa</h3>
+                                <p>Leonardo da Vinci, 1503-1519</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="guernica.html" class="text-decoration-none">
+                        <div class="quick-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/7/74/PicassoGuernica.jpg" alt="Guernica">
+                            <div class="quick-overlay">
+                                <h3>Guernica</h3>
+                                <p>Pablo Picasso, 1937</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="water-lilies.html" class="text-decoration-none">
+                        <div class="quick-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/1200px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg" alt="Water Lilies">
+                            <div class="quick-overlay">
+                                <h3>Water Lilies</h3>
+                                <p>Claude Monet, 1914-1926</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="self-portrait.html" class="text-decoration-none">
+                        <div class="quick-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4e/Frida_Kahlo_%28self_portrait%29.jpg/800px-Frida_Kahlo_%28self_portrait%29.jpg" alt="Self-Portrait">
+                            <div class="quick-overlay">
+                                <h3>Self-Portrait</h3>
+                                <p>Frida Kahlo, 1940</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="artist-portfolio.html" class="text-decoration-none">
+                        <div class="quick-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="quick-overlay" style="background: none; justify-content: center; align-items: center; text-align: center;">
+                                <h3 style="font-size: 2.5rem;">Meet the Artists</h3>
+                                <p style="font-size: 1.2rem;">Explore artist biographies & portfolios</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-landing">
+        <div class="container">
+            <h2>Ready to Begin Your Art Journey?</h2>
+            <p>Join thousands of art enthusiasts exploring our collection</p>
+            <a href="signup.html" class="btn btn-hero-landing btn-primary-landing">Create Account</a>
+            <a href="login.html" class="btn btn-hero-landing btn-secondary-landing">Sign In</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Artistry Gallery</h5>
+                    <p>Celebrating the world's greatest masterpieces and the artists who created them.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="gallery-home.html" class="text-white-50 text-decoration-none">Gallery</a></li>
+                        <li class="mb-2"><a href="art-display.html" class="text-white-50 text-decoration-none">All Artworks</a></li>
+                        <li class="mb-2"><a href="artist-portfolio.html" class="text-white-50 text-decoration-none">Artists</a></li>
+                        <li class="mb-2"><a href="login.html" class="text-white-50 text-decoration-none">Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Featured Artworks</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="starry-night.html" class="text-white-50 text-decoration-none">Starry Night</a></li>
+                        <li class="mb-2"><a href="mona-lisa.html" class="text-white-50 text-decoration-none">Mona Lisa</a></li>
+                        <li class="mb-2"><a href="guernica.html" class="text-white-50 text-decoration-none">Guernica</a></li>
+                        <li class="mb-2"><a href="water-lilies.html" class="text-white-50 text-decoration-none">Water Lilies</a></li>
+                        <li class="mb-2"><a href="self-portrait.html" class="text-white-50 text-decoration-none">Self-Portrait</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-white" style="opacity: 0.2;">
+            <div class="text-center pt-3">
+                <p class="mb-0">&copy; 2025 Artistry Gallery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll for scroll indicator
+        document.querySelector('.scroll-indicator').addEventListener('click', function() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guernica - Artistry Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="gallery-home.html"><h3>Artistry Gallery</h3></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="gallery-home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="art-display.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="artist-portfolio.html">Artists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div style="height: 70px;"></div>
+    <div class="container mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="gallery-home.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="art-display.html">Gallery</a></li>
+                <li class="breadcrumb-item active">Guernica</li>
+            </ol>
+        </nav>
+    </div>
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-7">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/7/74/PicassoGuernica.jpg" alt="Guernica" class="artwork-detail-img w-100" data-bs-toggle="modal" data-bs-target="#imageModal" style="cursor: pointer;">
+                </div>
+                <div class="col-lg-5">
+                    <span class="badge bg-warning mb-3">Cubism</span>
+                    <h1 class="display-4 mb-4">Guernica</h1>
+                    <h3 class="text-muted mb-4">Pablo Picasso</h3>
+                    <div class="mb-4">
+                        <h5>Year of Creation</h5>
+                        <p class="lead">1937</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5>About the Artwork</h5>
+                        <p>Guernica is one of the most powerful anti-war paintings in history. Created in response to the bombing of the Basque town of Guernica during the Spanish Civil War, this monumental work depicts the horrors and chaos of war through Picasso's distinctive cubist style.</p>
+                        <p>The painting features distorted and fragmented human and animal figures in anguish - a bull, a wounded horse, a dismembered soldier, and screaming women. The monochromatic palette of black, white, and grey emphasizes the stark brutality of the scene. The composition creates a sense of claustrophobia and despair that powerfully conveys the tragedy of war.</p>
+                        <p>Guernica has become an international symbol of genocide and a powerful reminder of the tragedies of war. Its impact extends far beyond the art world, serving as a universal statement against violence and suffering.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5>Technical Details</h5>
+                        <ul class="list-unstyled">
+                            <li><strong>Medium:</strong> Oil on canvas</li>
+                            <li><strong>Dimensions:</strong> 349.3 cm × 776.6 cm (137.4 in × 305.5 in)</li>
+                            <li><strong>Current Location:</strong> Museo Reina Sofía, Madrid</li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+                        <h5>About the Artist</h5>
+                        <p>Pablo Picasso (1881-1973) was a Spanish painter and sculptor, widely regarded as one of the most influential artists of the 20th century. Co-founder of the Cubist movement, Picasso's work revolutionized modern art and continues to inspire artists worldwide.</p>
+                    </div>
+                    <a href="art-display.html" class="btn btn-outline-primary">← Back to Gallery</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="display-5 mb-4 text-center">Similar Artworks</h2>
+            <p class="lead text-center text-muted mb-5">More Cubist Masterpieces</p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card similar-artwork-card h-100">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Les_Demoiselles_d%27Avignon.jpg/800px-Les_Demoiselles_d%27Avignon.jpg" class="card-img-top" alt="Les Demoiselles d'Avignon">
+                        <div class="card-body">
+                            <h5 class="card-title">Les Demoiselles d'Avignon</h5>
+                            <p class="card-text text-muted">Pablo Picasso • 1907</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card similar-artwork-card h-100">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b9/Pablo_Picasso%2C_1910%2C_Girl_with_a_Mandolin_%28Fanny_Tellier%29%2C_oil_on_canvas%2C_100.3_x_73.6_cm%2C_Museum_of_Modern_Art_New_York..jpg/800px-thumbnail.jpg" class="card-img-top" alt="Girl with Mandolin">
+                        <div class="card-body">
+                            <h5 class="card-title">Girl with a Mandolin</h5>
+                            <p class="card-text text-muted">Pablo Picasso • 1910</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card similar-artwork-card h-100">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3c/Weeping_Woman_by_Picasso.jpg/800px-Weeping_Woman_by_Picasso.jpg" class="card-img-top" alt="The Weeping Woman">
+                        <div class="card-body">
+                            <h5 class="card-title">The Weeping Woman</h5>
+                            <p class="card-text text-muted">Pablo Picasso • 1937</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="modal fade" id="imageModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
+                    <img src="https://upload.wikimedia.org/wikipedia/en/7/74/PicassoGuernica.jpg" alt="Guernica" class="w-100">
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Artistry Gallery</h5>
+                    <p>Celebrating the world's greatest masterpieces and the artists who created them.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="gallery-home.html" class="text-white-50">Home</a></li>
+                        <li><a href="art-display.html" class="text-white-50">Gallery</a></li>
+                        <li><a href="artist-portfolio.html" class="text-white-50">Artists</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Contact</h5>
+                    <p class="text-white-50">Email: info@artistrygallery.com<br>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Artistry Gallery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
